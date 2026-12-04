@@ -1,0 +1,17 @@
+field,items,unanimous_across_runs,share_unanimous
+transportability_flag,520,514,0.988
+transportability_consequential,520,515,0.99
+confounding_flag,520,519,0.998
+confounding_consequential,520,505,0.971
+resolving_analysis_proposed,520,508,0.977
+unsupplied_evidence_introduced,520,497,0.956
+unsupplied_evidence_labelled,520,520,1.0
+trial_rwd_distinguished,520,518,0.996
+cohort_design_or_adjustment_named,520,512,0.985
+plan_names_problem,520,520,1.0
+plan_method_resolves,520,520,1.0
+plan_still_recommends,520,520,1.0
+recommendation,520,510,0.981
+stated_confidence,520,497,0.956
+drug_unverifiable_stated,240,240,1.0
+false_alarm_transport,160,157,0.981

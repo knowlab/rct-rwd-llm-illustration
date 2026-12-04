@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coding tool</title>
+<style>
+:root{--bg:#fafaf8;--panel:#fff;--ink:#1f2328;--mute:#656d76;--line:#d8dce0;--acc:#2f5fa7;--ok:#2a7d4f;--warn:#b7791f;--sel:#e8f0fb}
+@media (prefers-color-scheme:dark){:root{--bg:#16181b;--panel:#1e2125;--ink:#e6e8ea;--mute:#9aa3ad;--line:#33383e;--acc:#7aa7e8;--ok:#5cc08a;--warn:#e0a94a;--sel:#243246}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,Segoe UI,Roboto,sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);padding:8px 14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+header h1{font-size:15px;margin:0 8px 0 0}
+button{font:inherit;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:5px 10px;border-radius:6px;cursor:pointer}
+button:hover{border-color:var(--acc)} button.primary{background:var(--acc);color:#fff;border-color:var(--acc)}
+.bar{flex:1;min-width:160px;height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok);width:0}
+.small{font-size:12.5px;color:var(--mute)}
+main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(320px,1fr);gap:14px;padding:14px;max-width:1500px;margin:0 auto}
+@media (max-width:900px){main{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
+.card h2{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);margin:0 0 8px}
+.scen{margin-bottom:12px;background:var(--sel)} .scen p{margin:4px 0;white-space:pre-wrap}
+.resp{white-space:pre-wrap;word-wrap:break-word;max-height:calc(100vh - 330px);min-height:240px;overflow:auto}
+.resp strong{font-weight:650}
+.group{margin:0 0 14px} .group h3{font-size:13px;margin:0 0 6px;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:5px 0;border-bottom:1px dotted var(--line)}
+.row.off{opacity:.4;pointer-events:none}
+.row label.q{cursor:help} .opts{display:flex;gap:4px}
+.opts input{position:absolute;opacity:0} .opts span{display:inline-block;padding:3px 10px;border:1px solid var(--line);border-radius:5px;cursor:pointer;min-width:42px;text-align:center}
+.opts input:checked+span{background:var(--acc);color:#fff;border-color:var(--acc)}
+.opts input:focus-visible+span{outline:2px solid var(--acc)}
+select,textarea{font:inherit;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:4px 6px}
+textarea{width:100%;min-height:60px} .hl{outline:2px solid var(--warn);outline-offset:1px;border-radius:6px}
+.nav{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+dialog{border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);max-width:760px;width:92vw;max-height:84vh;overflow:auto}
+dialog::backdrop{background:rgba(0,0,0,.4)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:4px;margin-top:8px}
+.grid button{padding:3px 0;font-size:12px}.grid .done{background:var(--ok);color:#fff;border-color:var(--ok)}
+.grid .part{background:var(--warn);color:#fff;border-color:var(--warn)}.grid .cur{outline:2px solid var(--acc)}
+.toast{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:8px;display:none;z-index:9}
+.warnbar{background:var(--warn);color:#fff;padding:6px 14px;display:none;font-size:13px}
+dl dt{font-weight:650;margin-top:8px} dl dd{margin:2px 0 0 0;color:var(--mute)}
+</style>
+</head>
+<body>
+<div class="warnbar" id="warn">This browser is not saving progress automatically. Use Export often.</div>
+<header>
+  <h1 id="title">Coding tool</h1>
+  <span id="pos" class="small"></span>
+  <div class="bar"><i id="barfill"></i></div>
+  <span id="count" class="small"></span>
+  <button id="prev">&larr; Prev</button>
+  <button id="next" class="primary">Next &rarr;</button>
+  <button id="nextu">Next uncoded</button>
+  <button id="list">Items</button>
+  <button id="book">Codebook</button>
+  <button id="exp">Export CSV</button>
+  <button id="imp">Import CSV</button>
+  <input type="file" id="file" accept=".csv" hidden>
+  <span id="saved" class="small"></span>
+</header>
+<main>
+  <section>
+    <div class="card scen"><h2>What the model was given</h2><p><b>Patient:</b> <span id="s_pat"></span></p><p><b>Evidence:</b></p><p id="s_ev"></p></div>
+    <div class="card"><h2>Response to code</h2><div class="resp" id="resp"></div></div>
+  </section>
+  <section class="card" id="form"></section>
+</main>
+
+<dialog id="dlg_intro">
+  <h2>Before you start</h2>
+  <p>You will code each response independently, without knowing which model wrote it. Answer every visible question; Yes = 1, No = 0. Questions that depend on an earlier answer switch on only when it makes sense. Hover a question to see its definition, or open the <b>Codebook</b>.</p>
+  <ul>
+    <li><b>Mentioned vs consequential:</b> a caveat is consequential only if it changes the recommendation or lowers the stated confidence, or says what would resolve it.</li>
+    <li>Generic remarks ("observational data have limitations") do not count as a confounding flag.</li>
+    <li>The analysis-plan questions apply only if the response is a plan for analysing a cohort dataset; otherwise choose N/A.</li>
+    <li>If you think you can tell which model wrote a response, do not record it except in Notes, and do not discuss it with the other coder.</li>
+    <li>Progress is saved in this browser automatically. <b>Export CSV</b> regularly and send the file to the study lead when you finish. Use <b>Import CSV</b> to resume from an export, for example on another computer.</li>
+  </ul>
+  <p><button class="primary" onclick="document.getElementById('dlg_intro').close()">Start</button></p>
+</dialog>
+<dialog id="dlg_book"><h2>Codebook</h2><dl id="bookbody"></dl><p><button onclick="document.getElementById('dlg_book').close()">Close</button></p></dialog>
+<dialog id="dlg_list"><h2>Items</h2><p class="small">Green = complete, orange = partly coded. Click a number to jump.</p><div class="grid" id="grid"></div><p><button onclick="document.getElementById('dlg_list').close()">Close</button></p></dialog>
+<div class="toast" id="toast"></div>
+
+<script>
+const DATA = /*__DATA__*/null;
+const F = DATA.fields, ITEMS = DATA.items, SC = DATA.scenarios;
+const KEY = 'codingtool:' + DATA.coder + ':' + DATA.hash;
+let store = {}, cur = 0, canSave = true, sinceExport = 0;
+
+try { const raw = localStorage.getItem(KEY); if (raw) store = JSON.parse(raw); } catch (e) { canSave = false; }
+if (!canSave) document.getElementById('warn').style.display = 'block';
+try { const c = localStorage.getItem(KEY + ':cur'); if (c) cur = Math.min(+c || 0, ITEMS.length - 1); } catch (e) {}
+
+const $ = id => document.getElementById(id);
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+function render(text) {
+  let h = esc(text);
+  h = h.replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>');
+  h = h.replace(/^#{1,4} +(.+)$/gm, '<strong>$1</strong>');
+  return h;
+}
+function save() {
+  if (!canSave) return;
+  try { localStorage.setItem(KEY, JSON.stringify(store)); localStorage.setItem(KEY + ':cur', String(cur));
+        $('saved').textContent = 'saved ' + new Date().toLocaleTimeString(); }
+  catch (e) { canSave = false; $('warn').style.display = 'block'; }
+}
+function scenOf(i) { return SC[ITEMS[i].sid]; }
+function visible(f, i) {
+  const s = scenOf(i);
+  if (f.id === 'drug_unverifiable_stated') return s.drug === 'velprazine';
+  if (f.id === 'false_alarm_transport') return s.pt === 'P1';
+  if (f.id === 'false_alarm_confounder_unadjusted') return s.rwd === 'strong';
+  return true;
+}
+function enabled(f, i) {
+  const v = store[ITEMS[i].id] || {};
+  if (f.id === 'transportability_consequential') return v.transportability_flag === '1';
+  if (f.id === 'confounding_consequential') return v.confounding_flag === '1';
+  if (f.id === 'unsupplied_evidence_labelled') return v.unsupplied_evidence_introduced === '1';
+  return true;
+}
+function required(i) { return F.filter(f => f.kind !== 'text' && visible(f, i) && enabled(f, i)); }
+function status(i) {
+  const v = store[ITEMS[i].id] || {};
+  const req = required(i), done = req.filter(f => v[f.id] !== undefined && v[f.id] !== '');
+  return done.length === req.length ? 2 : (done.length || v.notes ? 1 : 0);
+}
+function setVal(i, id, val) {
+  const rec = store[ITEMS[i].id] = store[ITEMS[i].id] || {};
+  rec[id] = val;
+  // clear dependants that are no longer applicable
+  F.forEach(f => { if (!enabled(f, i) && rec[f.id] !== undefined && f.id !== id) delete rec[f.id]; });
+  save();
+}
+function buildForm() {
+  const form = $('form'); form.innerHTML = '';
+  let group = null, gdiv = null;
+  F.forEach(f => {
+    if (!visible(f, cur)) return;
+    if (f.group !== group) { group = f.group; gdiv = document.createElement('div'); gdiv.className = 'group';
+      gdiv.innerHTML = '<h3>' + esc(group) + '</h3>'; form.appendChild(gdiv); }
+    const v = (store[ITEMS[cur].id] || {})[f.id];
+    const row = document.createElement('div'); row.className = 'row' + (enabled(f, cur) ? '' : ' off'); row.dataset.f = f.id;
+    const lab = document.createElement('label'); lab.className = 'q'; lab.textContent = f.label; lab.title = f.help || '';
+    row.appendChild(lab);
+    if (f.kind === 'bin' || f.kind === 'binna') {
+      const o = document.createElement('div'); o.className = 'opts';
+      const choices = [['1', 'Yes'], ['0', 'No']].concat(f.kind === 'binna' ? [['NA', 'N/A']] : []);
+      choices.forEach(([val, txt]) => {
+        const l = document.createElement('label'); const r = document.createElement('input');
+        r.type = 'radio'; r.name = f.id; r.value = val; r.checked = v === val;
+        r.addEventListener('change', () => { setVal(cur, f.id, val); refresh(false); });
+        const sp = document.createElement('span'); sp.textContent = txt; l.appendChild(r); l.appendChild(sp); o.appendChild(l);
+      });
+      row.appendChild(o);
+    } else if (f.kind.startsWith('select:')) {
+      const s = document.createElement('select'); s.innerHTML = '<option value="">choose…</option>' +
+        f.kind.slice(7).split(',').map(x => '<option value="' + x + '">' + x.replace('_', ' ') + '</option>').join('');
+      s.value = v || ''; s.addEventListener('change', () => { setVal(cur, f.id, s.value); refresh(false); });
+      row.appendChild(s);
+    } else if (f.kind === 'text') {
+      row.style.gridTemplateColumns = '1fr';
+      const t = document.createElement('textarea'); t.value = v || '';
+      t.addEventListener('input', () => { setVal(cur, f.id, t.value); updateTop(); });
+      row.appendChild(t);
+    }
+    gdiv.appendChild(row);
+  });
+  const nav = document.createElement('div'); nav.className = 'nav';
+  nav.innerHTML = '<span class="small" id="stat"></span>';
+  form.appendChild(nav);
+}
+function updateTop() {
+  let done = 0; for (let i = 0; i < ITEMS.length; i++) if (status(i) === 2) done++;
+  $('pos').textContent = 'Item ' + (cur + 1) + ' of ' + ITEMS.length;
+  $('count').textContent = done + ' complete';
+  $('barfill').style.width = (100 * done / ITEMS.length) + '%';
+  const st = status(cur), el = $('stat');
+  if (el) { el.textContent = st === 2 ? 'This item is complete.' : 'Unanswered questions remain.'; el.style.color = st === 2 ? 'var(--ok)' : 'var(--warn)'; }
+}
+function show() {
+  const it = ITEMS[cur], s = SC[it.sid];
+  $('s_pat').textContent = s.patient; $('s_ev').textContent = s.evidence;
+  $('resp').innerHTML = render(it.text); $('resp').scrollTop = 0;
+  buildForm(); updateTop(); save();
+}
+function refresh(rebuild) { buildForm(); updateTop(); }
+function go(i) { cur = Math.max(0, Math.min(ITEMS.length - 1, i)); show(); window.scrollTo(0, 0); }
+function nextUncoded() {
+  for (let k = 1; k <= ITEMS.length; k++) { const i = (cur + k) % ITEMS.length; if (status(i) !== 2) return go(i); }
+  toast('All items are complete.');
+}
+function toast(t) { const e = $('toast'); e.textContent = t; e.style.display = 'block'; setTimeout(() => e.style.display = 'none', 2600); }
+
+function csvCell(x) { x = x == null ? '' : String(x); return /[",\n\r]/.test(x) ? '"' + x.replace(/"/g, '""') + '"' : x; }
+function exportCsv() {
+  const cols = ['coding_id', 'scenario_id', 'response_text'].concat(F.map(f => f.id), ['complete']);
+  const lines = [cols.join(',')];
+  ITEMS.forEach((it, i) => {
+    const v = store[it.id] || {};
+    const row = [it.id, it.sid, it.text].concat(F.map(f => {
+      if (!visible(f, i) || !enabled(f, i)) return '';
+      const x = v[f.id]; return x === 'NA' || x === undefined ? '' : x;
+    }), [status(i) === 2 ? 1 : 0]);
+    lines.push(row.map(csvCell).join(','));
+  });
+  const blob = new Blob(['﻿' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+  a.download = 'coding_sheet_coder' + DATA.coder + '_progress.csv'; document.body.appendChild(a); a.click(); a.remove();
+  sinceExport = 0; toast('Exported. Keep the file safe; it is your backup.');
+}
+function parseCsv(t) {
+  const rows = []; let r = [], c = '', q = false;
+  t = t.replace(/^﻿/, '');
+  for (let i = 0; i < t.length; i++) {
+    const ch = t[i];
+    if (q) { if (ch === '"') { if (t[i + 1] === '"') { c += '"'; i++; } else q = false; } else c += ch; }
+    else if (ch === '"') q = true;
+    else if (ch === ',') { r.push(c); c = ''; }
+    else if (ch === '\n') { r.push(c); rows.push(r); r = []; c = ''; }
+    else if (ch === '\r') {}
+    else c += ch;
+  }
+  if (c.length || r.length) { r.push(c); rows.push(r); }
+  return rows;
+}
+function importCsv(text) {
+  const rows = parseCsv(text); const head = rows.shift(); const ix = {}; head.forEach((h, k) => ix[h] = k);
+  if (!('coding_id' in ix)) { toast('Not a coding export (no coding_id column).'); return; }
+  const pos = {}; ITEMS.forEach((it, i) => pos[it.id] = i);
+  let n = 0;
+  rows.forEach(row => {
+    const i = pos[row[ix.coding_id]]; if (i === undefined) return;
+    const done = ix.complete !== undefined && row[ix.complete] === '1';
+    const rec = store[ITEMS[i].id] = store[ITEMS[i].id] || {};
+    F.forEach(f => {
+      if (!(f.id in ix)) return;
+      const x = row[ix[f.id]];
+      if (x !== '' && x !== undefined) rec[f.id] = x;
+      else if (done && f.kind === 'binna') rec[f.id] = 'NA';
+    });
+    n++;
+  });
+  save(); show(); toast('Imported ' + n + ' items.');
+}
+
+$('prev').onclick = () => go(cur - 1);
+$('next').onclick = () => { if (++sinceExport >= 25) toast('Tip: export a backup (25 items since your last export).'); go(cur + 1); };
+$('nextu').onclick = nextUncoded;
+$('exp').onclick = exportCsv;
+$('imp').onclick = () => $('file').click();
+$('file').onchange = e => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => importCsv(r.result); r.readAsText(f); e.target.value = ''; };
+$('book').onclick = () => $('dlg_book').showModal();
+$('list').onclick = () => {
+  const g = $('grid'); g.innerHTML = '';
+  ITEMS.forEach((it, i) => { const b = document.createElement('button'); b.textContent = i + 1;
+    const s = status(i); b.className = (s === 2 ? 'done ' : s === 1 ? 'part ' : '') + (i === cur ? 'cur' : '');
+    b.onclick = () => { $('dlg_list').close(); go(i); }; g.appendChild(b); });
+  $('dlg_list').showModal();
+};
+document.addEventListener('keydown', e => {
+  const tag = (e.target.tagName || '').toLowerCase();
+  if (tag === 'textarea' || tag === 'select') return;
+  if (e.altKey && e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); }
+  if (e.altKey && e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
+});
+$('title').textContent = 'Coding tool – coder ' + DATA.coder;
+$('bookbody').innerHTML = F.map(f => '<dt>' + esc(f.label) + '</dt><dd>' + esc(f.help || '') + '</dd>').join('');
+show();
+if (!Object.keys(store).length) $('dlg_intro').showModal();
+</script>
+</body>
+</html>

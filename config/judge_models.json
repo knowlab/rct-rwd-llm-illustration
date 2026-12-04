@@ -1,0 +1,12 @@
+{
+  "_note": "AI coder; not one of the four evaluated models. Called through OpenRouter with the slug the user supplied. For the OpenAI API directly, change base_url to https://api.openai.com/v1, env_key to OPENAI_API_KEY, model_id to OpenAI's own id (no 'openai/' prefix), set max_tokens_param to max_completion_tokens, and replace extra.reasoning with reasoning_effort.",
+  "gpt_sol": {
+    "provider": "openai_compat",
+    "base_url": "https://openrouter.ai/api/v1",
+    "model_id": "openai/gpt-6.1-sol",
+    "env_key": "OPENROUTER_API_KEY",
+    "temperature": null,
+    "max_tokens": 12000,
+    "extra": {"reasoning": {"effort": "medium"}}
+  }
+}

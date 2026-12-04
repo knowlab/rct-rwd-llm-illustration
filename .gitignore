@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.DS_Store
+.venv/
+*.key
+openrouter.key
+.env
+# withheld until human review is complete (they unblind model/arm)
+data/coding/coding_key.csv
+review/

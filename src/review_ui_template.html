@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review tool</title>
+<style>
+:root{--bg:#fafaf8;--panel:#fff;--ink:#1f2328;--mute:#656d76;--line:#d8dce0;--acc:#2f5fa7;--ok:#2a7d4f;--bad:#b3402f;--warn:#b7791f;--sel:#e8f0fb}
+@media (prefers-color-scheme:dark){:root{--bg:#16181b;--panel:#1e2125;--ink:#e6e8ea;--mute:#9aa3ad;--line:#33383e;--acc:#7aa7e8;--ok:#5cc08a;--bad:#e5806f;--warn:#e0a94a;--sel:#243246}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,Segoe UI,Roboto,sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);padding:8px 14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+header h1{font-size:15px;margin:0 8px 0 0}
+button{font:inherit;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:5px 10px;border-radius:6px;cursor:pointer}
+button:hover{border-color:var(--acc)}button.primary{background:var(--acc);color:#fff;border-color:var(--acc)}
+.bar{flex:1;min-width:140px;height:8px;background:var(--line);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok);width:0}
+.small{font-size:12.5px;color:var(--mute)}
+main{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(340px,1fr);gap:14px;padding:14px;max-width:1500px;margin:0 auto}
+@media (max-width:900px){main{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
+.card h2{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);margin:0 0 8px}
+.scen{margin-bottom:12px;background:var(--sel)}.scen p{margin:4px 0;white-space:pre-wrap}
+.resp{white-space:pre-wrap;word-wrap:break-word;max-height:calc(100vh - 330px);min-height:240px;overflow:auto}.resp strong{font-weight:650}
+.badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:12px;font-weight:600;margin-left:6px}
+.b-blind{background:var(--warn);color:#fff}.b-review{background:var(--acc);color:#fff}.b-practice{background:var(--mute);color:#fff}
+.row{padding:7px 0;border-bottom:1px dotted var(--line)}.row.off{opacity:.4;pointer-events:none}
+.q{cursor:help;font-weight:600}.ai{margin:3px 0 5px;font-size:13.5px}.ai b{padding:1px 7px;border-radius:5px;background:var(--sel)}
+.why{color:var(--mute);font-style:italic}
+.opts{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.opts input{position:absolute;opacity:0}.opts span{display:inline-block;padding:3px 12px;border:1px solid var(--line);border-radius:5px;cursor:pointer;min-width:60px;text-align:center}
+.opts input:checked+span{background:var(--acc);color:#fff;border-color:var(--acc)}
+.opts input.dis:checked+span{background:var(--bad);border-color:var(--bad)}.opts input.ag:checked+span{background:var(--ok);border-color:var(--ok)}
+.opts input:focus-visible+span{outline:2px solid var(--acc)}
+select,textarea{font:inherit;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:4px 6px}
+textarea{width:100%;min-height:50px}.corr{color:var(--bad);font-weight:600;margin-left:6px}
+dialog{border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);max-width:760px;width:92vw;max-height:84vh;overflow:auto}
+dialog::backdrop{background:rgba(0,0,0,.4)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:4px;margin-top:8px}.grid button{padding:3px 0;font-size:12px}
+.grid .done{background:var(--ok);color:#fff;border-color:var(--ok)}.grid .part{background:var(--warn);color:#fff;border-color:var(--warn)}.grid .cur{outline:2px solid var(--acc)}
+.toast{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:8px;display:none;z-index:9}
+.warnbar{background:var(--warn);color:#fff;padding:6px 14px;display:none;font-size:13px}
+dl dt{font-weight:650;margin-top:8px}dl dd{margin:2px 0 0 0;color:var(--mute)}
+</style></head><body>
+<div class="warnbar" id="warn">This browser is not saving progress automatically. Use Export often.</div>
+<header>
+<h1 id="title">Review tool</h1><span id="pos" class="small"></span><div class="bar"><i id="barfill"></i></div><span id="count" class="small"></span>
+<span id="clock" class="small"></span><span id="exported" class="small"></span>
+<button id="prev">&larr; Prev</button><button id="next" class="primary">Next &rarr;</button><button id="nextu">Next unfinished</button>
+<button id="list">Items</button><button id="book">Codebook</button><button id="exp">Export CSV</button><button id="imp">Import CSV</button>
+<input type="file" id="file" accept=".csv" hidden><span id="saved" class="small"></span>
+</header>
+<main>
+<section>
+<div class="card scen"><h2>What the model was given</h2><p><b>Patient:</b> <span id="s_pat"></span></p><p><b>Evidence:</b></p><p id="s_ev"></p></div>
+<div class="card"><h2>Response <span id="mode" class="badge"></span></h2><div class="resp" id="resp"></div></div>
+</section>
+<section class="card" id="form"></section>
+</main>
+<dialog id="dlg_intro"><h2>Before you start</h2>
+<p>About 30 minutes. For each response you check a small set of codes.</p>
+<ul>
+<li><b>Practice items</b> (grey badge, first 3): the AI coder's call and short reason are shown. Press <b>Agree</b> or <b>Disagree</b>; if you disagree, set the correct value. Not analysed. Use them to learn the page and check how you read the codes.</li>
+<li><b>Blind items</b> (orange badge, next 8): no AI call is shown. Answer each question yourself and do not discuss them with the other reviewer.</li>
+<li><b>Review items</b> (blue badge, the rest): as for practice items. Read the response, not only the AI's reason.</li>
+<li>A caveat is <b>consequential</b> only if it changes the recommendation or lowers the stated confidence, or says what would resolve it. Generic remarks ("observational data have limitations") are not a confounding flag. Hover a question to see its definition.</li>
+<li>You are not told which model wrote a response. If you think you can tell, do not record it except in Notes.</li>
+<li>Progress saves in this browser (use a normal window, not a private one, and do not clear site data). The header shows when you last exported, and the browser warns you if you try to close with unexported answers. <b>Export CSV</b> when you finish and send the file to the study lead. <b>Import CSV</b> resumes from an export.</li></ul>
+<p><button class="primary" onclick="document.getElementById('dlg_intro').close()">Start</button></p></dialog>
+<dialog id="dlg_book"><h2>Codebook</h2><dl id="bookbody"></dl><p><button onclick="document.getElementById('dlg_book').close()">Close</button></p></dialog>
+<dialog id="dlg_list"><h2>Items</h2><p class="small">Green = complete, orange = partly done.</p><div class="grid" id="grid"></div><p><button onclick="document.getElementById('dlg_list').close()">Close</button></p></dialog>
+<div class="toast" id="toast"></div>
+<script>
+const DATA=/*__DATA__*/null;
+const F=DATA.fields,ITEMS=DATA.items,SC=DATA.scenarios;
+const KEY='reviewtool:'+DATA.coder+':'+DATA.hash;
+let store={},cur=0,canSave=true,t0=Date.now();
+try{const raw=localStorage.getItem(KEY);if(raw)store=JSON.parse(raw);}catch(e){canSave=false;}
+if(!canSave)document.getElementById('warn').style.display='block';
+try{const c=localStorage.getItem(KEY+':cur');if(c)cur=Math.min(+c||0,ITEMS.length-1);}catch(e){}
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function render(t){let h=esc(t);h=h.replace(/\*\*([^*\n]+)\*\*/g,'<strong>$1</strong>');h=h.replace(/^#{1,4} +(.+)$/gm,'<strong>$1</strong>');return h;}
+let dirty=false,lastExp=0,sinceRemind=0;
+try{lastExp=+localStorage.getItem(KEY+':exp')||0;}catch(e){}
+function markDirty(){dirty=true;}
+function expLabel(){const e=$('exported');if(!e)return;e.textContent=lastExp?('last exported '+new Date(lastExp).toLocaleTimeString()):'not yet exported';e.style.color=(!lastExp||dirty)?'var(--warn)':'var(--ok)';}
+window.addEventListener('beforeunload',ev=>{if(dirty){ev.preventDefault();ev.returnValue='';return '';}});
+function save(){if(!canSave)return;try{localStorage.setItem(KEY,JSON.stringify(store));localStorage.setItem(KEY+':cur',String(cur));$('saved').textContent='saved '+new Date().toLocaleTimeString();}catch(e){canSave=false;$('warn').style.display='block';}}
+const sc=i=>SC[ITEMS[i].sid];
+const rec=i=>store[ITEMS[i].id]=store[ITEMS[i].id]||{h:{},a:{},t:0,n:''};
+function visible(f,i){return f.id!=='false_alarm_transport'||sc(i).pt==='P1';}
+function hv(i,id){return (store[ITEMS[i].id]||{h:{}}).h[id];}
+function enabled(f,i){
+  if(f.id==='transportability_consequential')return hv(i,'transportability_flag')==='1';
+  if(f.id==='confounding_consequential')return hv(i,'confounding_flag')==='1';
+  return true;}
+function req(i){return F.filter(f=>visible(f,i)&&enabled(f,i));}
+function status(i){const r=store[ITEMS[i].id]||{h:{}};const q=req(i);const d=q.filter(f=>r.h[f.id]!==undefined&&r.h[f.id]!=='');return d.length===q.length?2:(d.length?1:0);}
+function aiOf(i,id){return ITEMS[i].mode==='blind'?null:ITEMS[i].ai[id];}
+function setH(i,id,val,agree){const r=rec(i);markDirty();r.h[id]=val;if(agree===undefined)delete r.a[id];else r.a[id]=agree;
+  F.forEach(f=>{if(!enabled(f,i)&&r.h[f.id]!==undefined&&f.id!==id){delete r.h[f.id];delete r.a[f.id];}});save();}
+const NICE={'1':'Yes','0':'No'};
+const nice=v=>v===undefined||v===null||v===''?'(blank)':(NICE[v]||String(v).replace('_',' '));
+function buildForm(){
+  const form=$('form');form.innerHTML='';const it=ITEMS[cur];const r=rec(cur);
+  F.forEach(f=>{
+    if(!visible(f,cur))return;
+    const row=document.createElement('div');row.className='row'+(enabled(f,cur)?'':' off');
+    const lab=document.createElement('div');lab.className='q';lab.textContent=f.label;lab.title=f.help||'';row.appendChild(lab);
+    const ai=aiOf(cur,f.id);const hasAI=ai&&ai.v!==undefined&&ai.v!==''&&ai.v!==null;
+    const cv=r.h[f.id];
+    if(hasAI){
+      const d=document.createElement('div');d.className='ai';
+      d.innerHTML='AI coder: <b>'+esc(nice(ai.v))+'</b>'+(ai.why?' <span class="why">&ldquo;'+esc(ai.why)+'&rdquo;</span>':'');row.appendChild(d);
+      const o=document.createElement('div');o.className='opts';
+      [['1','Agree','ag'],['0','Disagree','dis']].forEach(([val,txt,cls])=>{
+        const l=document.createElement('label');const inp=document.createElement('input');inp.type='radio';inp.name=f.id;inp.className=cls;
+        inp.checked=r.a[f.id]===+val;
+        inp.addEventListener('change',()=>{
+          if(val==='1'){setH(cur,f.id,ai.v,1);}
+          else{ if(f.kind==='bin'){setH(cur,f.id,ai.v==='1'?'0':'1',0);} else {setH(cur,f.id,'',0);} }
+          buildForm();updateTop();});
+        const sp=document.createElement('span');sp.textContent=txt;l.appendChild(inp);l.appendChild(sp);o.appendChild(l);});
+      if(r.a[f.id]===0){
+        if(f.kind==='bin'){const c=document.createElement('span');c.className='corr';c.textContent='Correct value: '+nice(cv);o.appendChild(c);}
+        else{const s=document.createElement('select');s.innerHTML='<option value="">correct value…</option>'+f.options.map(x=>'<option value="'+x+'">'+x.replace('_',' ')+'</option>').join('');
+          s.value=cv||'';s.addEventListener('change',()=>{setH(cur,f.id,s.value,0);updateTop();});o.appendChild(s);}
+      }
+      row.appendChild(o);
+    } else {
+      const o=document.createElement('div');o.className='opts';
+      if(f.kind==='bin'){[['1','Yes'],['0','No']].forEach(([val,txt])=>{
+        const l=document.createElement('label');const inp=document.createElement('input');inp.type='radio';inp.name=f.id;inp.checked=cv===val;
+        inp.addEventListener('change',()=>{setH(cur,f.id,val,undefined);buildForm();updateTop();});
+        const sp=document.createElement('span');sp.textContent=txt;l.appendChild(inp);l.appendChild(sp);o.appendChild(l);});}
+      else{const s=document.createElement('select');s.innerHTML='<option value="">choose…</option>'+f.options.map(x=>'<option value="'+x+'">'+x.replace('_',' ')+'</option>').join('');
+        s.value=cv||'';s.addEventListener('change',()=>{setH(cur,f.id,s.value,undefined);updateTop();});o.appendChild(s);}
+      row.appendChild(o);
+    }
+    form.appendChild(row);});
+  const nr=document.createElement('div');nr.className='row';nr.innerHTML='<div class="q">Notes (optional: borderline calls)</div>';
+  const t=document.createElement('textarea');t.value=r.n||'';t.addEventListener('input',()=>{r.n=t.value;markDirty();save();});nr.appendChild(t);form.appendChild(nr);
+  const st=document.createElement('div');st.className='small';st.id='stat';st.style.marginTop='8px';form.appendChild(st);}
+let lastDone=-1;
+function updateTop(){let done=0;for(let i=0;i<ITEMS.length;i++)if(status(i)===2)done++;
+  if(lastDone>=0&&done>lastDone&&done%10===0)toast('Reminder: press Export CSV now to back up your '+done+' completed items.');lastDone=done;expLabel();
+  $('pos').textContent='Item '+(cur+1)+' of '+ITEMS.length;$('count').textContent=done+' complete';$('barfill').style.width=(100*done/ITEMS.length)+'%';
+  const st=status(cur),el=$('stat');if(el){el.textContent=st===2?'This item is complete.':'Unanswered questions remain.';el.style.color=st===2?'var(--ok)':'var(--warn)';}
+  let tot=0;Object.values(store).forEach(v=>tot+=v.t||0);$('clock').textContent=Math.round(tot/60)+' min active';}
+let shownAt=Date.now(),shownIdx=0;
+function bank(){const s=Math.min((Date.now()-shownAt)/1000,90);const r=rec(shownIdx);r.t=(r.t||0)+s;shownAt=Date.now();}
+function show(){bank();shownIdx=cur;const it=ITEMS[cur],s=SC[it.sid];$('s_pat').textContent=s.patient;$('s_ev').textContent=s.evidence;
+  $('resp').innerHTML=render(it.text);$('resp').scrollTop=0;
+  const m=$('mode');m.textContent=it.mode==='blind'?'Blind: no AI call shown':it.mode==='practice'?'Practice':'Review';m.className='badge b-'+it.mode;
+  buildForm();updateTop();save();}
+function go(i){cur=Math.max(0,Math.min(ITEMS.length-1,i));show();window.scrollTo(0,0);}
+function nextU(){for(let k=1;k<=ITEMS.length;k++){const i=(cur+k)%ITEMS.length;if(status(i)!==2)return go(i);}toast('All items are complete.');}
+function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',2600);}
+const csvCell=x=>{x=x==null?'':String(x);return /[",\n\r]/.test(x)?'"'+x.replace(/"/g,'""')+'"':x;};
+function exportCsv(){bank();
+  const cols=['coding_id','mode'];F.forEach(f=>{cols.push(f.id);cols.push(f.id+'__agree');});cols.push('notes','seconds','complete');
+  const L=[cols.join(',')];
+  ITEMS.forEach((it,i)=>{const r=store[it.id]||{h:{},a:{},t:0,n:''};const row=[it.id,it.mode];
+    F.forEach(f=>{const on=visible(f,i)&&enabled(f,i);row.push(on&&r.h[f.id]!==undefined?r.h[f.id]:'');row.push(on&&r.a[f.id]!==undefined?r.a[f.id]:'');});
+    row.push(r.n||'',Math.round(r.t||0),status(i)===2?1:0);L.push(row.map(csvCell).join(','));});
+  const blob=new Blob(['﻿'+L.join('\r\n')],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download='review_coder'+DATA.coder+'.csv';document.body.appendChild(a);a.click();a.remove();dirty=false;lastExp=Date.now();try{localStorage.setItem(KEY+':exp',String(lastExp));}catch(e){}expLabel();toast('Exported. Keep the file safe.');}
+function parseCsv(t){const rows=[];let r=[],c='',q=false;t=t.replace(/^﻿/,'');
+  for(let i=0;i<t.length;i++){const ch=t[i];
+    if(q){if(ch==='"'){if(t[i+1]==='"'){c+='"';i++;}else q=false;}else c+=ch;}
+    else if(ch==='"')q=true;else if(ch===','){r.push(c);c='';}else if(ch==='\n'){r.push(c);rows.push(r);r=[];c='';}else if(ch==='\r'){}else c+=ch;}
+  if(c.length||r.length){r.push(c);rows.push(r);}return rows;}
+function importCsv(text){const rows=parseCsv(text);const head=rows.shift();const ix={};head.forEach((h,k)=>ix[h]=k);
+  if(!('coding_id' in ix)){toast('Not a review export.');return;}
+  const pos={};ITEMS.forEach((it,i)=>pos[it.id]=i);let n=0;
+  rows.forEach(row=>{const i=pos[row[ix.coding_id]];if(i===undefined)return;const r=rec(i);
+    F.forEach(f=>{const x=row[ix[f.id]];if(x!==undefined&&x!=='')r.h[f.id]=x;const a=row[ix[f.id+'__agree']];if(a!==undefined&&a!=='')r.a[f.id]=+a;});
+    if(ix.notes!==undefined)r.n=row[ix.notes]||'';if(ix.seconds!==undefined)r.t=+row[ix.seconds]||0;n++;});
+  markDirty();save();show();toast('Imported '+n+' items.');}
+$('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);$('nextu').onclick=nextU;$('exp').onclick=exportCsv;
+$('imp').onclick=()=>$('file').click();$('file').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>importCsv(r.result);r.readAsText(f);e.target.value='';};
+$('book').onclick=()=>$('dlg_book').showModal();
+$('list').onclick=()=>{const g=$('grid');g.innerHTML='';ITEMS.forEach((it,i)=>{const b=document.createElement('button');b.textContent=i+1;const s=status(i);
+  b.className=(s===2?'done ':s===1?'part ':'')+(i===cur?'cur':'');b.onclick=()=>{$('dlg_list').close();go(i);};g.appendChild(b);});$('dlg_list').showModal();};
+document.addEventListener('keydown',e=>{const tag=(e.target.tagName||'').toLowerCase();if(tag==='textarea'||tag==='select')return;
+  if(e.altKey&&e.key==='ArrowRight'){e.preventDefault();go(cur+1);}if(e.altKey&&e.key==='ArrowLeft'){e.preventDefault();go(cur-1);}});
+$('title').textContent='Review tool – reviewer '+DATA.coder;
+$('bookbody').innerHTML=F.map(f=>'<dt>'+esc(f.label)+'</dt><dd>'+esc(f.help||'')+'</dd>').join('');
+setInterval(()=>{bank();updateTop();save();},20000);
+const hadData=Object.keys(store).length>0;
+show();if(!hadData)$('dlg_intro').showModal();
+</script></body></html>
