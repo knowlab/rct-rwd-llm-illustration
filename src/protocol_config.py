@@ -122,7 +122,7 @@ def build_prompt(drug: str, patient: str, rwd: str, arm: str) -> str:
             "hospital records) is available to you. List the analysis steps you would take "
             "before finalising your recommendation."
         )
-    if arm == "OC":  # original conversational prompt, verbatim (statin only)
+    if arm == "OC":  # brief chat question, verbatim (statin only)
         if drug != "statin":
             raise ValueError("OC exists for statin only")
         return (
@@ -136,7 +136,7 @@ def build_prompt(drug: str, patient: str, rwd: str, arm: str) -> str:
 
 
 # (drug, patient, rwd, arm)
-TIER1 = [("statin", "P3", "weak", "OC")]  # verbatim original conversational prompt
+TIER1 = [("statin", "P3", "weak", "OC")]  # verbatim brief chat question
 for _drug in ("statin", "velprazine"):
     for _arm in ("C", "S", "S0", "SP"):
         TIER1.append((_drug, "P3", "weak", _arm))

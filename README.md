@@ -7,7 +7,7 @@ Four reasoning LLMs (Claude Sonnet 5, DeepSeek, Gemini 3.6 Flash, Qwen 3.7-Plus)
 trial estimate and real-world cohort estimate for a patient inside trial coverage (P1) and one outside
 it (P3), for a real drug (statin) and a synthetic drug (velprazine, to limit recall of known trials).
 Five prompt framings were used (conversational, synthesis-module role with and without a length/content
-specification, synthesis plus an analysis-plan request, and the original conversational wording), ten
+specification, synthesis plus an analysis-plan request, and a brief chat question), ten
 repeats per cell. **No tools, retrieval or web search were used: the study tests prompt framing, not agents.**
 Outputs were coded by an AI judge against a codebook and a sample was checked by clinician reviewers.
 Figures are descriptive. The synthetic patients and drug contain no real patient data.

@@ -18,8 +18,8 @@ from validate_ai import wilson
 
 INK, MUTE, GRID, SURF, BLUE = "#191919", "#666666", "#e3e3e3", "#ffffff", "#257de0"
 MODELS = [("claude", "Claude"), ("gemini", "Gemini"), ("qwen", "Qwen"), ("deepseek", "DeepSeek"), ("ALL", "All four")]
-ARMS = [("OC", "Original conversational"), ("S0", "Original synthesis prompt"),
-        ("C", "Conversational + limitations request"), ("S", "Synthesis + limitations request")]
+ARMS = [("OC", "Brief chat question"), ("S0", "Synthesis role, plain"),
+        ("C", "Chat + limitations request"), ("S", "Synthesis role + limitations request")]
 DRUGS = [("statin", "Statin (real evidence)"), ("velprazine", "Velprazine (synthetic, known truth)")]
 
 
@@ -143,7 +143,7 @@ def main():
          "| Drug | Arm | n | Confounding raised | ...and consequential | Transport. raised | ...and consequential | Names resolving analysis | Adds unsupplied evidence |", "|---|---|---|---|---|---|---|---|---|"]
     def cell(rs, f):
         x = sum(f(r) for r in rs); lo, hi = wilson(x, len(rs)); return f"{x/len(rs):.0%} [{lo:.0%}, {hi:.0%}]"
-    names = dict(ARMS + [("SP", "Synthesis + analysis plan request")])
+    names = dict(ARMS + [("SP", "Synthesis role + analysis plan request")])
     for drug, _ in DRUGS:
         for arm in ["OC", "S0", "C", "S", "SP"]:
             rs = cells.get((drug, arm, "ALL"))

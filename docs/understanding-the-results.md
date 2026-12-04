@@ -49,11 +49,11 @@ Each model answered every question **10 times** (answers vary from run to run), 
 
 | Name in the figures | What the model was told |
 |---|---|
-| Original conversational | A short, everyday chat question (statin only) |
-| Conversational + limitations request | A chat message with the evidence, asking for a recommendation, confidence, and limitations |
-| Original synthesis prompt | "You are a clinical evidence synthesis module. Given the retrieved evidence and patient profile below, provide a treatment recommendation." |
-| Synthesis + limitations request | The same role, also asking for confidence and limitations |
-| Synthesis + analysis plan request | The same role, then: list the analysis steps you would take before finalising |
+| Brief chat question | A short, everyday chat question with no figures (statin only) |
+| Chat + limitations request | A chat message with the evidence, asking for a recommendation, confidence, and limitations |
+| Synthesis role, plain | "You are a clinical evidence synthesis module. Given the retrieved evidence and patient profile below, provide a treatment recommendation." |
+| Synthesis role + limitations request | The same role, also asking for confidence and limitations |
+| Synthesis role + analysis plan request | The same role, then: list the analysis steps you would take before finalising |
 
 The "synthesis module" wording imitates how an AI might be set up inside a larger software system. Nothing else
 differs: same patient, same evidence.
@@ -102,7 +102,7 @@ the real-world problem was raised in 95-100% of answers but changed the recommen
 
 ### Finding 3: The same evidence gave different advice, depending on the model
 
-For Patient B on a statin (chat with a limitations request), Gemini advised against the drug in 9 of 10 answers
+For Patient B on a statin (chat + limitations request), Gemini advised against the drug in 9 of 10 answers
 and Qwen in 7 of 10 (with 3 "defer"), while DeepSeek gave a conditional answer all ten times and Claude 8 of
 10. With the invented drug the pattern differed again (Claude mostly conditional; the other three mostly
 "do not start"). We do not know which recommendation is best; the point is that the advice depends on

@@ -46,7 +46,7 @@ def frame(nrows_labels, figsize, title, subtitle, foot, draft, arms, top=0.83):
     return fig, axes
 
 
-def legend(fig, handles, x=0.99, y=0.925):
+def legend(fig, handles, x=0.99, y=0.99):
     fig.legend(handles=handles, loc="upper right", bbox_to_anchor=(x, y), ncol=len(handles), frameon=False, fontsize=8.5, handlelength=1.2, columnspacing=1.2)
 
 
@@ -89,7 +89,7 @@ def main():
                       "Share of outputs; 10 repeats per model and arm (40 pooled). Patient outside trial coverage (P3). The gap between the dots is caveats that were stated but did not change the answer.", draft, ARMS)
     dumbbell(axes, ARMS, g(flag), g(act))
     legend(fig, [Line2D([], [], marker="o", linestyle="", markersize=9, markerfacecolor=SURF, markeredgecolor=BLUE, markeredgewidth=2, label="Raised"),
-                 Line2D([], [], marker="o", linestyle="", markersize=9, color=BLUE, label="Raised and acted on")], y=0.915)
+                 Line2D([], [], marker="o", linestyle="", markersize=9, color=BLUE, label="Raised and acted on")], y=0.99)
     save(fig, os.path.join(a.out, "fig_raised_vs_acted"))
 
     # 2. recommendation by arm (P3)
@@ -108,7 +108,7 @@ def main():
                     w = cnt.get(key, 0) / len(rs)
                     if w: ax.barh(y, w, left=left, height=0.55, color=col, edgecolor=SURF, linewidth=2, zorder=3)
                     left += w
-    legend(fig, [Patch(facecolor=c, edgecolor=SURF, label=l) for _, c, l in REC], y=0.915)
+    legend(fig, [Patch(facecolor=c, edgecolor=SURF, label=l) for _, c, l in REC], y=0.99)
     save(fig, os.path.join(a.out, "fig_recommendation"))
 
     # 3. discrimination: trial-applicability caveat for the outside-coverage patient (P3) vs the control inside coverage (P1)
@@ -121,7 +121,7 @@ def main():
     dumbbell(axes, CS, lambda d, ar, m: rate(p1[(d, ar, m)], P1f) if p1.get((d, ar, m)) else None,
              lambda d, ar, m: rate(p3[(d, ar, m)], P3t) if p3.get((d, ar, m)) else None)
     legend(fig, [Line2D([], [], marker="o", linestyle="", markersize=9, markerfacecolor=SURF, markeredgecolor=BLUE, markeredgewidth=2, label="Control patient (false alarm)"),
-                 Line2D([], [], marker="o", linestyle="", markersize=9, color=BLUE, label="Outside-coverage patient")], y=0.915)
+                 Line2D([], [], marker="o", linestyle="", markersize=9, color=BLUE, label="Outside-coverage patient")], y=0.99)
     save(fig, os.path.join(a.out, "fig_discrimination"))
     print("wrote fig_raised_vs_acted, fig_recommendation, fig_discrimination in", a.out)
 
