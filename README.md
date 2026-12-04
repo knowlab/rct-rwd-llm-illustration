@@ -14,7 +14,7 @@ Figures are descriptive. The synthetic patients and drug contain no real patient
 
 Repository: https://github.com/knowlab/rct-rwd-llm-illustration
 
-**New to this? Read the [plain-language guide to the cases and results](docs/understanding-the-results.md).**
+**To check the results in plain English, read the [guide to the cases and results](https://github.com/knowlab/rct-rwd-llm-illustration/blob/main/docs/understanding-the-results.md).**
 
 ## Layout
 | Path | Content |
