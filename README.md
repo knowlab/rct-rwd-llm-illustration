@@ -14,6 +14,8 @@ Figures are descriptive. The synthetic patients and drug contain no real patient
 
 Repository: https://github.com/knowlab/rct-rwd-llm-illustration
 
+**New to this? Read the [plain-language guide to the cases and results](docs/understanding-the-results.md).**
+
 ## Layout
 | Path | Content |
 |---|---|
@@ -29,6 +31,7 @@ Repository: https://github.com/knowlab/rct-rwd-llm-illustration
 | `data/final/` | `runs.jsonl` (520 runs: 280 statin + 240 velprazine) and the automated sense check |
 | `data/coding/` | Codebook, scenarios, sample manifest, excluded outputs |
 | `data/ai_coder/` | AI-judge codes (`ai_codes.csv`), stability, and every judge call |
+| `docs/` | Plain-language guide to the cases and results so far |
 | `figures/` | Figures (png, svg, pdf) and `results_table.*` |
 
 ## Reproduce
