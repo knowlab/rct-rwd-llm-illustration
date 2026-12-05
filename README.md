@@ -18,7 +18,7 @@ Repository: https://github.com/knowlab/rct-rwd-llm-illustration
 
 ## Key findings so far
 
-*Preliminary: answers were read by an AI judge, and the human check is not yet complete. Results are for an
+*Preliminary: answers were read by an AI judge, and the human check is not yet complete. Unless stated, results are for an
 82-year-old frail patient with kidney disease, who was outside the trial's coverage, with identical evidence in
 every case. 40 answers per row (4 models x 10 repeats).*
 
