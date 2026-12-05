@@ -16,6 +16,30 @@ Repository: https://github.com/knowlab/rct-rwd-llm-illustration
 
 **To check the results in plain English, read the [guide to the cases and results](https://github.com/knowlab/rct-rwd-llm-illustration/blob/main/docs/understanding-the-results.md).**
 
+## Key findings so far
+
+*Preliminary: answers were read by an AI judge, and the human check is not yet complete. Results are for an
+82-year-old frail patient with kidney disease, who was outside the trial's coverage, with identical evidence in
+every case. 40 answers per row (4 models x 10 repeats).*
+
+1. **How you ask changes what the AI notices.** Told to act as a "synthesis module", the models flagged that
+   the real-world statin result may be biased in only **42%** of answers, versus **95%** in an ordinary chat.
+   Gemini and Qwen never flagged it (0 of 10 each).
+2. **Mentioning a problem is not the same as acting on it.** When asked for limitations, the models flagged the
+   bias in 95-100% of answers, but it changed the recommendation or confidence in only **38-55%**.
+3. **Different AI, different advice, same evidence.** For the statin, Gemini advised against the drug in 9 of 10
+   answers; DeepSeek gave a cautious "conditional" answer all 10 times.
+4. **Asking twice can give a different answer.** The same model, with the same wording, said "defer" in 4 of 10
+   answers and "conditional" in the other 6.
+5. **They can fix it, but only when asked.** Without prompting, 2-35% of answers suggested an analysis to
+   settle the doubt; when asked for an analysis plan, **all of them (100%)** did.
+
+![Raised versus acted on](figures/fig_raised_vs_acted.png)
+*Open dot: share of answers that raised the real-world bias. Filled dot: share where it changed the advice.*
+
+No tools or search were used, so this is about how the request is worded, not about AI agents.
+[All findings, cases and caveats in plain English.](https://github.com/knowlab/rct-rwd-llm-illustration/blob/main/docs/understanding-the-results.md)
+
 ## Layout
 | Path | Content |
 |---|---|
