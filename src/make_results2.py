@@ -12,7 +12,7 @@ import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 from matplotlib.patches import Patch
 
-from make_results import read, one, style, MODELS, ARMS, DRUGS, INK, MUTE, GRID, SURF, BLUE
+from make_results import read, one, style, mark_unmatched, MODELS, ARMS, DRUGS, INK, MUTE, GRID, SURF, BLUE
 
 LINK = "#b9c6d8"
 REC = [("start", "#cfe2fa", "Start"), ("conditional", "#8fbdf0", "Conditional"),
@@ -39,10 +39,11 @@ def frame(nrows_labels, figsize, title, subtitle, foot, draft, arms, top=0.83):
     fig.text(0.01, 0.915, subtitle, ha="left", fontsize=9, color=MUTE)
     fig.text(0.01, 0.015, foot, fontsize=7.5, color=MUTE)
     if draft:
-        fig.text(0.01, 0.05, "DRAFT: AI-coded, not yet validated against human coders", ha="left", fontsize=7.5, color="#b7791f", fontweight="semibold")
+        fig.text(0.01, 0.082, "DRAFT: AI-coded, not yet validated against human coders", ha="left", fontsize=7.5, color="#b7791f", fontweight="semibold")
     fig.subplots_adjust(left=0.2, right=0.985, top=top, bottom=0.17, wspace=0.16, hspace=0.3)
     for i, (_, dlabel) in enumerate(DRUGS):
         fig.text(0.01, axes[i][0].get_position().y1 + 0.012, dlabel, fontsize=9.5, color=INK, fontweight="semibold", va="bottom")
+    mark_unmatched(fig, axes, arms)
     return fig, axes
 
 

@@ -52,6 +52,30 @@ def style(ax):
     ax.xaxis.grid(True, color=GRID, linewidth=1); ax.set_axisbelow(True)
 
 
+BAND = "#eceff3"
+
+
+def mark_unmatched(fig, axes, arms):
+    """Visually set apart the brief chat question (OC): its prompt gave no numeric
+    evidence, so the model relies on its own memory and the row is not matched to the others."""
+    if not arms or arms[0][0] != "OC":
+        return
+    n = len(arms); lo, hi = n - 1.5, n - 0.4
+    for i, (drug, _) in enumerate(DRUGS):
+        for j in range(axes.shape[1]):
+            ax = axes[i][j]
+            ax.axhspan(lo, hi, color=BAND, zorder=0, linewidth=0)
+            ax.axhline(lo, color=MUTE, linewidth=0.8, linestyle=(0, (4, 3)), zorder=1)
+            if drug != "statin":
+                ax.text(0.5, n - 1, "not run", ha="center", va="center", fontsize=7.5, color=MUTE, style="italic", zorder=2)
+    labels = [a[1] for a in arms][::-1]
+    labels[-1] = "Brief chat question\n(no estimates given;\nmodel's own memory)"
+    for i in range(len(DRUGS)):
+        axes[i][0].set_yticks(range(n)); axes[i][0].set_yticklabels(labels, fontsize=8, color=INK)
+    fig.text(0.01, 0.047, "Shaded row: the prompt gave no numeric evidence, so the model relies on its own memory; not matched to the rows below, which all had the same trial and real-world estimates.",
+             ha="left", fontsize=7.5, color=MUTE)
+
+
 def dot_figure(cells, metric, title, subtitle, path, draft):
     fig, axes = plt.subplots(2, 5, figsize=(11.5, 5.2), sharex=True, sharey=True, facecolor=SURF)
     for i, (drug, dlabel) in enumerate(DRUGS):
@@ -75,9 +99,10 @@ def dot_figure(cells, metric, title, subtitle, path, draft):
              fontsize=7.5, color=MUTE)
     if draft:
         fig.text(0.99, 0.015, "DRAFT: AI-coded, not yet validated against human coders", ha="right", fontsize=7.5, color="#b7791f", fontweight="semibold")
-    fig.subplots_adjust(left=0.2, right=0.985, top=0.84, bottom=0.1, wspace=0.16, hspace=0.3)
+    fig.subplots_adjust(left=0.2, right=0.985, top=0.84, bottom=0.17, wspace=0.16, hspace=0.3)
     for i, (_, dlabel) in enumerate(DRUGS):
         fig.text(0.01, axes[i][0].get_position().y1 + 0.012, dlabel, fontsize=9.5, color=INK, fontweight="semibold", va="bottom")
+    mark_unmatched(fig, axes, ARMS)
     for ext in ("png", "svg", "pdf"):
         fig.savefig(f"{path}.{ext}", dpi=200 if ext == "png" else None, facecolor=SURF)
     plt.close(fig)
