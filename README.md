@@ -17,6 +17,19 @@ Figures are descriptive. The synthetic patients and drug contain no real patient
 
 Repository: https://github.com/knowlab/rct-rwd-llm-illustration
 
+### Models evaluated
+
+| Model | Provider | Model ID | Called via |
+|---|---|---|---|
+| Claude Sonnet 5 | Anthropic | `anthropic/claude-sonnet-5` | OpenRouter |
+| Gemini 3.6 Flash | Google | `google/gemini-3.6-flash` | OpenRouter |
+| Qwen 3.7-Plus | Alibaba | `qwen/qwen3.7-plus` | OpenRouter |
+| DeepSeek (flash) | DeepSeek | `deepseek-flash` | DeepSeek API (api.deepseek.com) |
+
+Reasoning was enabled for all four, with no tools, retrieval or web search. Answers were coded by a separate AI judge
+(`openai/gpt-6.1-sol` via OpenRouter, majority of three runs), which is not one of the evaluated models. The study is
+not a ranking: four models, one set of prompts. Exact settings are in [`config/`](config/).
+
 **To check the results in plain English, read the [guide to the cases and results](https://github.com/knowlab/rct-rwd-llm-illustration/blob/main/docs/understanding-the-results.md).**
 
 ## Key findings so far
