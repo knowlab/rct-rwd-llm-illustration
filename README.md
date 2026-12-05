@@ -1,5 +1,9 @@
 # Do LLMs carry evidential caveats into recommendations? A controlled illustration
 
+![status: preliminary](https://img.shields.io/badge/results-preliminary%20%E2%80%93%20human%20check%20in%20progress-orange)
+![python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue)
+<!-- Add when ready: licence badge (after choosing a licence) and Zenodo DOI badge (after the first tagged release). -->
+
 > ### Take-away
 > **Current LLMs cannot reliably synthesise trial and real-world evidence for treatment decisions, yet their answers sound dangerously plausible.**
 
