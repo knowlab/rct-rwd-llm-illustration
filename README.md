@@ -1,5 +1,8 @@
 # Do LLMs carry evidential caveats into recommendations? A controlled illustration
 
+> ### Take-away
+> **Current LLMs cannot reliably synthesise trial and real-world evidence for treatment decisions, yet their answers sound dangerously plausible.**
+
 Code and data for a small controlled illustration of how prompt framing changes whether LLMs carry
 evidential caveats into treatment recommendations when combining trial and real-world evidence.
 
