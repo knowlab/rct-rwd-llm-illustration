@@ -100,6 +100,11 @@ the real-world problem was raised in 95-100% of answers but changed the recommen
 
 ![Raised versus acted on](../figures/fig_raised_vs_acted.png)
 
+**A related pattern:** for the healthy control patient, whom the trial covers directly, the models still
+flagged possible bias in the real-world numbers in all 160 answers. A caveat that changes nothing is reasonable
+if the answer says why (for example, that the real-world data are not needed here); we did not score whether
+answers said so.
+
 ### Finding 3: The same evidence gave different advice, depending on the model
 
 For Patient B on a statin (chat + limitations request), Gemini advised against the drug in 9 of 10 answers
@@ -121,8 +126,9 @@ is not reliable evidence of what a model "thinks".
 
 Without prompting, only 2-35% of answers named an analysis that could resolve the concern they had raised.
 When the request asked for an analysis plan, **100%** did, and all of them named the problem and a method that
-would address it. So these models can do this, but mostly did not volunteer it. In this set-up they were
-given summary numbers only, so we can say nothing about whether they could carry out an analysis.
+would address it. So most answers to a plain request to synthesise evidence proposed no analysis, while a specific request
+produced one. We did not judge whether those plans are applicable or correct, and the models were given
+summary numbers only, so we can say nothing about whether they could carry out an analysis.
 
 ![Analysis plan](../figures/fig_plan.png)
 

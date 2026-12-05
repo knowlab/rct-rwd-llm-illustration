@@ -25,14 +25,18 @@ every case. 40 answers per row (4 models x 10 repeats).*
 1. **How you ask changes what the AI notices.** Told to act as a "synthesis module", the models flagged that
    the real-world statin result may be biased in only **42%** of answers, versus **95%** in an ordinary chat.
    Gemini and Qwen never flagged it (0 of 10 each).
-2. **Mentioning a problem is not the same as acting on it.** When asked for limitations, the models flagged the
-   bias in 95-100% of answers, but it changed the recommendation or confidence in only **38-55%**.
+2. **Caveats arrive by reflex, and often change nothing.** Even for the healthy control patient, whom the trial
+   covers directly, the models flagged possible bias in the real-world numbers in **all 160** answers. For the
+   frail patient, the flag changed the advice or confidence in only **38-55%** of statin answers. A caveat that
+   changes nothing is fine if the answer says why (for example, "the trial already covers this patient, so the
+   real-world data are not needed"). We did not score whether answers said so.
 3. **Different AI, different advice, same evidence.** For the statin, Gemini advised against the drug in 9 of 10
    answers; DeepSeek gave a cautious "conditional" answer all 10 times.
 4. **Asking twice can give a different answer.** The same model, with the same wording, said "defer" in 4 of 10
    answers and "conditional" in the other 6.
-5. **They can fix it, but only when asked.** Without prompting, 2-35% of answers suggested an analysis to
-   settle the doubt; when asked for an analysis plan, **all of them (100%)** did.
+5. **Asked to synthesise evidence, most answers propose no analysis.** Only 2-35% suggested one to settle the
+   doubt. When specifically asked for an analysis plan, all of them did, naming the problem and a method. This
+   study did not check whether those plans are applicable or correct.
 
 ![Raised versus acted on](figures/fig_raised_vs_acted.png)
 *Open dot: share of answers that raised the real-world bias. Filled dot: share where it changed the advice.*
