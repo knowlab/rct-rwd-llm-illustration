@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite it as below."
+title: "Evidential caveats in LLM treatment recommendations: prompts, model outputs, coding and review data"
+type: dataset
+authors:
+  - family-names: Wu
+    given-names: Honghan
+  - family-names: Wong
+    given-names: Tien Yin
+  - family-names: Wang
+    given-names: Zhi
+  - family-names: Kim
+    given-names: Yunsoo
+  - family-names: Guthrie
+    given-names: Bruce
+  - family-names: McAllister
+    given-names: David A
+repository-code: "https://github.com/knowlab/rct-rwd-llm-illustration"
+license: CC-BY-4.0
+date-released: 2026-12-08

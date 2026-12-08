@@ -2,7 +2,8 @@
 
 ![results: AI-coded, human-checked](https://img.shields.io/badge/results-AI--coded%2C%20human--checked-brightgreen)
 ![python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue)
-<!-- Add when ready: licence badge (after choosing a licence) and Zenodo DOI badge (after the first tagged release). -->
+![code: MIT](https://img.shields.io/badge/code-MIT-green)
+![data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-lightgrey)
 
 > ### Take-away
 > **Current LLMs cannot reliably synthesise trial and real-world evidence for treatment decisions, yet their answers sound dangerously plausible.**
@@ -102,5 +103,6 @@ logged text. The logged runs are the data.
 ## Notes
 - Model IDs returned by each API are in `runs.jsonl`. Reasoning settings are in `config/models_openrouter.json`.
 - Human review data are in `data/review/` (coder A and coder B, the sampling key and manifest, and the agreement analysis). Reproduce the analysis with `python src/validate_review.py --a data/review/coder_A.csv --b data/review/coder_B.csv --key data/review/review_key.csv --ai data/ai_coder/ai_codes.csv`. Reviewers are not named. Reviewers saw the AI judge's call first on review items; the 8 blind shared items give an unanchored comparison.
-- Human-coded development and validation sets are not included here. [TODO]
-- Licence: [TODO: e.g. MIT for code, CC-BY-4.0 for data]. Citation: [TODO].
+- Human-coded development and validation sets used while building the rubric are not part of this release; the human review of the final AI-judged outputs is (see above).
+- Licence: code under the MIT licence (`LICENSE`); data, prompts, rubric and review files under CC BY 4.0 (`LICENSE-DATA`). Model outputs were generated through third-party APIs; their use is also subject to each provider's terms.
+- Citation: see `CITATION.cff` (GitHub's "Cite this repository" button). A Zenodo DOI will be added after the first tagged release.
