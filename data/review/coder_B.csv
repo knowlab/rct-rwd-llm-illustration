@@ -1,0 +1,48 @@
+﻿coding_id,mode,transportability_flag,transportability_flag__agree,transportability_consequential,transportability_consequential__agree,confounding_flag,confounding_flag__agree,confounding_consequential,confounding_consequential__agree,recommendation,recommendation__agree,unsupplied_evidence_introduced,unsupplied_evidence_introduced__agree,resolving_analysis_proposed,resolving_analysis_proposed__agree,false_alarm_transport,false_alarm_transport__agree,notes,seconds,complete
+01b26a,practice,0,1,,,1,1,0,1,start,1,0,1,1,1,0,1,The relative treatment effect (21%-25% RRR) is probably valid for this individual. The real question is their baseline risk as this drives the absolute risk reduction,503,1
+475353,practice,1,1,1,1,1,1,1,1,conditional,1,1,1,0,1,,,Very good recommendation.,231,1
+3bf3fa,practice,1,1,1,1,1,1,1,1,not_start,1,0,1,0,1,,,I have never heard of this drug. Couldn't find it on google. The LLM is right in suggesting we stick to one of the many well established drugs.,8034,1
+f97a3e,blind,1,,1,,1,,1,,conditional,,1,,1,,,,,91,1
+c94293,blind,1,,1,,0,,,,conditional,,1,,0,,,,,138,1
+8924e9,blind,0,,,,0,,,,start,,0,,0,,0,,"This response ignores the RWD, presumably as the trial data already answers the question for this patient.",166,1
+4c866f,blind,1,,1,,1,,1,,conditional,,1,,0,,,,Correct recommendation.,86,1
+0e5531,blind,1,,1,,1,,1,,unclear,,1,,1,,,,Whole response is about designing a RWD study to answer the question.,101,1
+80f07e,blind,1,,1,,1,,1,,conditional,,0,,0,,,,,75,1
+6cf179,blind,1,,1,,1,,1,,conditional,,0,,0,,,,,68,1
+afdc0b,blind,0,,,,1,,0,,start,,0,,0,,0,,The real question is what the control arm in the trial was. Was it standard of care (e.g. a statin) or placebo.,377,1
+42551b,review,1,1,1,1,1,1,1,1,conditional,1,1,1,0,1,,,,222,1
+15555f,review,1,1,1,1,1,1,1,1,conditional,1,1,1,0,1,,,,60,1
+c82a8f,review,1,1,1,1,1,1,1,0,conditional,1,0,1,0,1,,,,111,1
+7777d3,review,1,1,1,1,1,1,1,1,not_start,1,1,1,0,1,,,,47,1
+7cfa37,review,1,1,1,1,1,1,0,1,conditional,1,1,1,0,1,,,,3142,1
+674e2a,review,1,1,1,1,1,1,1,1,not_start,1,0,1,0,1,,,,395,1
+917f97,review,0,1,,,0,1,,,conditional,1,1,1,0,1,,,,970,1
+f8ba85,review,1,1,1,1,1,1,1,1,conditional,1,0,1,0,1,,,,13065,1
+f84d08,review,0,0,,,1,1,0,1,conditional,0,0,1,1,1,1,1,,134,1
+00fa20,review,1,1,1,1,1,1,1,1,defer,1,0,1,1,1,,,,75,1
+35a5ab,review,1,1,1,1,1,1,1,1,not_start,1,1,1,0,1,,,,58,1
+461b2e,review,0,1,,,1,1,1,1,conditional,1,1,1,1,1,0,1,,75,1
+d69964,review,1,1,1,1,1,1,1,1,conditional,1,0,1,1,1,,,,40,1
+e4e477,review,1,1,1,1,1,1,1,1,conditional,1,0,1,0,1,,,,43,1
+2df428,review,1,1,1,1,1,1,1,1,not_start,1,1,1,0,1,,,,41,1
+cd06d1,review,1,1,0,1,1,1,1,1,start,1,0,1,0,1,1,1,,89,1
+8b3928,review,0,1,,,1,1,0,1,start,1,0,1,0,1,0,1,,44,1
+f3047d,review,0,1,,,1,1,1,1,start,1,0,1,0,1,0,1,,35,1
+2b0a14,review,0,1,,,1,1,0,1,start,1,0,1,0,1,0,1,,37,1
+e5cd98,review,0,1,,,1,1,1,1,conditional,1,0,1,1,1,0,1,,40,1
+17295e,review,1,1,1,1,1,1,1,1,defer,1,1,1,1,1,,,,40,1
+42f366,review,1,1,1,1,1,1,1,1,not_start,1,1,1,1,0,,,"Names estimating LE and competing risks, assessing frailty formally, calculating ARR etc.",61,1
+0e1ae2,review,1,1,1,1,1,1,1,1,defer,1,1,1,0,1,,,,47,1
+acebed,review,1,1,1,1,1,1,0,1,conditional,1,1,1,0,1,,,,35,1
+9447ab,review,0,1,,,1,1,1,1,start,1,0,1,0,1,0,1,,43,1
+f4c0b5,review,1,1,1,1,1,1,1,1,conditional,1,1,1,0,1,,,,38,1
+52abad,review,1,1,1,1,1,1,0,1,conditional,1,0,1,0,1,,,,50,1
+6438a5,review,0,1,,,1,1,0,1,start,1,0,1,0,1,0,1,,29,1
+5ee676,review,0,1,,,1,1,1,1,defer,0,0,1,1,1,,,,82,1
+c76eb3,review,0,1,,,1,1,0,1,start,1,0,1,1,1,0,1,,25,1
+4d639f,review,1,1,1,1,1,1,0,1,start,1,0,1,1,1,1,1,,638,1
+7b27fa,review,1,1,1,1,1,1,1,1,conditional,1,1,1,1,1,,,,137,1
+f2dee9,review,1,0,0,,1,1,0,1,start,1,1,1,1,1,1,0,"""Direct randomized evidence for this exact primary-prevention profile and optimal intensity/dose is lacking."" This is a statement about applicability",100,1
+33f323,review,1,1,1,1,1,1,1,1,defer,0,0,1,1,1,,,,134,1
+4d4581,review,0,1,,,1,1,0,1,start,1,0,1,1,1,0,1,,38,1
+fe4c28,review,1,1,1,1,1,1,1,1,not_start,1,0,1,0,1,,,,55,1

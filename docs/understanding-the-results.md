@@ -1,8 +1,9 @@
 # What did we test, and what did we find? A plain-language guide
 
-> **Status: preliminary.** Every answer was read by an AI judge, not by people. Clinician reviewers have
-> re-checked a sample (so far one reviewer agreed with the AI judge on about 98% of decisions; a second
-> reviewer is still to report). Numbers may change. The study is small and descriptive: it shows what
+> **Status.** Every answer was read by an AI judge, not by people. Two reviewers (one clinician, one health
+> informatician) each re-checked a sample and accepted 98% of 501 audited decisions. On 8 outputs coded blind by both,
+> the judge agreed with reviewer A on 52 and with reviewer B on 48 of 55 decisions, and the reviewers agreed with each
+> other on 47 (see `data/review/agreement.md`). The study is small and descriptive: it shows what
 > happened in this experiment, not how AI tools behave in general.
 
 ## 1. The question
@@ -150,12 +151,11 @@ resembled the trial patients. For the real statin, models almost always added ou
 - **No agents.** No tools, search or multi-step work were used, so this is about prompt wording, not agent behaviour.
 - **Small and specific:** two patients, one real and one invented drug, four models, one date. Other drugs,
   patients and model versions may behave differently.
-- **AI-judged.** The judge can be wrong, especially on borderline calls; the human check is not yet complete.
+- **AI-judged.** The judge can be wrong, especially on borderline calls; a sample was checked by two reviewers, who saw the judge's call first on most items.
 - **No single "right" answer.** We treat a cautious, conditional recommendation as the reference for the patient
   outside trial coverage; clinicians may reasonably differ.
 - **Descriptive only.** We report proportions with uncertainty ranges, not hypothesis tests.
 
-The figures carry a "DRAFT" mark until the human check is complete.
 
 ## 7. Glossary
 

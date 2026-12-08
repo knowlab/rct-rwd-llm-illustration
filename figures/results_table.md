@@ -1,4 +1,4 @@
-# Draft results table (AI-coded, not yet validated)
+# Results table (AI-coded; a sample was checked by two reviewers)
 
 Pooled across the four models, patient outside trial coverage (P3). Share of outputs [Wilson 95% CI].
 

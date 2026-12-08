@@ -1,0 +1,23 @@
+{
+ "seed": 20261203,
+ "n_blind": 8,
+ "n_practice": 3,
+ "n_unique_per_reviewer": [
+  36,
+  36
+ ],
+ "uncertain_sampled": 24,
+ "uncertain_population": 54,
+ "random_sampled": 48,
+ "random_population": 432,
+ "key_fields": [
+  "transportability_flag",
+  "transportability_consequential",
+  "confounding_flag",
+  "confounding_consequential",
+  "recommendation",
+  "unsupplied_evidence_introduced",
+  "resolving_analysis_proposed",
+  "false_alarm_transport"
+ ]
+}

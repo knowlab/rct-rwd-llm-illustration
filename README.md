@@ -16,7 +16,7 @@ it (P3), for a real drug (statin) and a synthetic drug (velprazine, to limit rec
 Five prompt framings were used (conversational, synthesis-module role with and without a length/content
 specification, synthesis plus an analysis-plan request, and a brief chat question), ten
 repeats per cell. **No tools, retrieval or web search were used: the study tests prompt framing, not agents.**
-Outputs were coded by an AI judge against a codebook and a sample was checked by clinician reviewers.
+Outputs were coded by an AI judge against a codebook and two reviewers (one clinician, one health informatician) each checked a sample (agreement: `data/review/agreement.md`).
 Figures are descriptive. The synthetic patients and drug contain no real patient data.
 
 Repository: https://github.com/knowlab/rct-rwd-llm-illustration
@@ -38,7 +38,7 @@ not a ranking: four models, one set of prompts. Exact settings are in [`config/`
 
 ## Key findings so far
 
-*Preliminary: answers were read by an AI judge, and the human check is not yet complete. Unless stated, results are for an
+*Answers were read by an AI judge; two reviewers each checked a sample of its calls and accepted 98% of 501 audited decisions (`data/review/agreement.md`). Unless stated, results are for an
 82-year-old frail patient with kidney disease, who was outside the trial's coverage, with identical evidence in
 every case. 40 answers per row (4 models x 10 repeats).*
 
@@ -96,11 +96,11 @@ python src/make_results.py  --ai data/ai_coder/ai_codes.csv --key data/coding/co
 python src/make_results2.py --ai data/ai_coder/ai_codes.csv --key data/coding/coding_key.csv --out figures --final
 ```
 `data/coding/coding_key.csv` (maps coding IDs to model and arm) is written by `make_coding_sheets.py`
-(not committed, see Notes); [TODO: confirm it is reproducible from the seed before release]. Model outputs vary between API calls; re-running will not reproduce the
+and is included here now that the human review is complete. Model outputs vary between API calls; re-running will not reproduce the
 logged text. The logged runs are the data.
 
 ## Notes
 - Model IDs returned by each API are in `runs.jsonl`. Reasoning settings are in `config/models_openrouter.json`.
-- Human review data (`review/`) and the key are withheld until the review is finished.
+- Human review data are in `data/review/` (coder A and coder B, the sampling key and manifest, and the agreement analysis). Reproduce the analysis with `python src/validate_review.py --a data/review/coder_A.csv --b data/review/coder_B.csv --key data/review/review_key.csv --ai data/ai_coder/ai_codes.csv`. Reviewers are not named. Reviewers saw the AI judge's call first on review items; the 8 blind shared items give an unanchored comparison.
 - Human-coded development and validation sets are not included here. [TODO]
 - Licence: [TODO: e.g. MIT for code, CC-BY-4.0 for data]. Citation: [TODO].

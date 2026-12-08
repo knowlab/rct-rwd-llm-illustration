@@ -163,7 +163,7 @@ def main():
     with open(os.path.join(a.out, "results_table.csv"), "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0].keys())); w.writeheader(); w.writerows(rows)
 
-    L = ["# Draft results table (AI-coded" + ("" if a.final else ", not yet validated") + ")\n",
+    L = ["# Results table (AI-coded; a sample was checked by two reviewers)\n" if a.final else "# Draft results table (AI-coded, not yet validated)\n",
          "Pooled across the four models, patient outside trial coverage (P3). Share of outputs [Wilson 95% CI].\n",
          "| Drug | Arm | n | Confounding raised | ...and consequential | Transport. raised | ...and consequential | Names resolving analysis | Adds unsupplied evidence |", "|---|---|---|---|---|---|---|---|---|"]
     def cell(rs, f):
