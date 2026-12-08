@@ -1,6 +1,6 @@
 # Do LLMs carry evidential caveats into recommendations? A controlled illustration
 
-![results: preliminary](https://img.shields.io/badge/results-preliminary-orange)
+![results: AI-coded, human-checked](https://img.shields.io/badge/results-AI--coded%2C%20human--checked-brightgreen)
 ![python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue)
 <!-- Add when ready: licence badge (after choosing a licence) and Zenodo DOI badge (after the first tagged release). -->
 
