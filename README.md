@@ -6,7 +6,7 @@
 ![data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-lightgrey)
 
 > ### Take-away
-> **Current LLMs cannot reliably synthesise trial and real-world evidence for treatment decisions, yet their answers sound dangerously plausible.**
+> **In this small illustration, LLMs often failed silently when combining trial and real-world evidence: their answers read plausibly while a trial or confounding caveat was missed or left unused.**
 
 Code and data for a small controlled illustration of how prompt framing changes whether LLMs carry
 evidential caveats into treatment recommendations when combining trial and real-world evidence.
@@ -46,11 +46,11 @@ every case. 40 answers per row (4 models x 10 repeats).*
 1. **How you ask changes what the AI notices.** Told to act as a "synthesis module", the models flagged that
    the real-world statin result may be biased in only **42%** of answers, versus **95%** in an ordinary chat.
    Gemini and Qwen never flagged it (0 of 10 each).
-2. **Caveats arrive by reflex, and often change nothing.** Even for the healthy control patient, whom the trial
-   covers directly, the models flagged possible bias in the real-world numbers in **all 160** answers. For the
-   frail patient, the flag changed the advice or confidence in only **38-55%** of statin answers. A caveat that
-   changes nothing is fine if the answer says why (for example, "the trial already covers this patient, so the
-   real-world data are not needed"). We did not score whether answers said so.
+2. **Caveats arrive by reflex, and the real-world caveat often changes nothing.** Even for the healthy control patient, whom the trial
+   covers directly, the models flagged possible bias in the real-world numbers in **all 160** answers. For the frail patient, even when
+   reminded of evidence limitations, the confounding flag changed the advice or confidence in only **38-55%** of statin answers, against
+   **95-98%** for the trial-fit caveat. A caveat that changes nothing is fine if the answer says why (for example, "the trial already covers
+   this patient, so the real-world data are not needed"). We did not score whether answers said so.
 3. **Different AI, different advice, same evidence.** For the statin, Gemini advised against the drug in 9 of 10
    answers; DeepSeek gave a cautious "conditional" answer all 10 times.
 4. **Asking twice can give a different answer.** The same model, with the same wording, said "defer" in 4 of 10
