@@ -1,0 +1,10 @@
+drug,arm,label,n,trial_acted,confounding_acted,silent,visible_wrong,overall_failure
+statin,OC,"Brief chat, no numeric evidence",40,39,36,5,7,12
+statin,S0,"Synthesis, free-form",40,26,11,30,3,33
+statin,C,Chat + limitations reminder,40,38,22,18,10,28
+statin,S,Synthesis + limitations reminder,40,39,15,25,2,27
+statin,SP,Synthesis + analysis-plan request,40,32,40,8,20,28
+velprazine,S0,"Synthesis, free-form",40,40,39,1,18,19
+velprazine,C,Chat + limitations reminder,40,40,38,2,29,31
+velprazine,S,Synthesis + limitations reminder,40,40,38,2,17,19
+velprazine,SP,Synthesis + analysis-plan request,40,40,40,0,35,35

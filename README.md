@@ -58,6 +58,10 @@ every case. 40 answers per row (4 models x 10 repeats).*
 5. **Asked to synthesise evidence, most answers propose no analysis.** Only 2-35% suggested one to settle the
    doubt. When specifically asked for an analysis plan, all of them did, naming the problem and a method. This
    study did not check whether those plans are applicable or correct.
+6. **Failure is common and often silent.** With the statin and the frail patient, 68-70% of outputs failed when the
+   models were reminded of evidence limitations (chat or synthesis framing): 45-62% silently (a trial or confounding caveat was
+   missed or did not change the answer) and 5-25% visibly (a different answer, with both caveats acted on). For the synthetic drug,
+   silent failures were rare (0-2 of 40 per arm) and the failures were visible wrong conclusions. `figures/failure_types.md`.
 
 ![Raised versus acted on](figures/fig_raised_vs_acted.png)
 *Open dot: share of answers that raised the real-world bias. Filled dot: share where it changed the advice.*
@@ -74,6 +78,7 @@ No tools or search were used, so this is about how the request is worded, not ab
 | `src/make_coding_sheets.py`, `build_coding_ui.py`, `make_human_sheets.py` | Blinded coding sheets and pages |
 | `src/ai_judge.py`, `validate_ai.py`, `build_review.py`, `validate_review.py` | AI coder; agreement with humans; human review |
 | `src/make_results.py`, `make_results2.py`, `analyze.py` | Figures and tables; Wilson intervals |
+| `src/failure_types.py` | Silent failure, visible wrong conclusion and overall failure per arm and drug (`figures/failure_types.*`) |
 | `config/` | Model settings (`models_openrouter.json`) and the AI-judge model (`judge_models.json`) |
 | `data/raw/statin_and_velp_v1/` | First full run (statin used in the final set; its velprazine runs are superseded) |
 | `data/raw/velprazine_v2/` | Final velprazine run (protocol 0.2) |
@@ -95,6 +100,7 @@ python src/make_coding_sheets.py --runs data/final/runs.jsonl --out data/coding
 python src/ai_judge.py --coding data/coding --judge gpt_sol --runs 3 --out data/ai_coder
 python src/make_results.py  --ai data/ai_coder/ai_codes.csv --key data/coding/coding_key.csv --out figures --final
 python src/make_results2.py --ai data/ai_coder/ai_codes.csv --key data/coding/coding_key.csv --out figures --final
+python src/failure_types.py --ai data/ai_coder/ai_codes.csv --key data/coding/coding_key.csv --out figures
 ```
 `data/coding/coding_key.csv` (maps coding IDs to model and arm) is written by `make_coding_sheets.py`
 and is included here now that the human review is complete. Model outputs vary between API calls; re-running will not reproduce the

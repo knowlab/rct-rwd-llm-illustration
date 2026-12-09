@@ -178,3 +178,8 @@ resembled the trial patients. For the real statin, models almost always added ou
 | The judge's ticks for each answer | [`data/ai_coder/ai_codes.csv`](../data/ai_coder/ai_codes.csv) |
 | Results table with uncertainty ranges | [`figures/results_table.md`](../figures/results_table.md) |
 | How to re-run everything | [`README.md`](../README.md) |
+
+
+## Silent failure
+
+We call a failure silent when evidence is used beyond what it supports and the output shows no sign of it: a limit on applicability or confounding is missed or does not change the answer, or the sources are combined without a sound basis. A wrong answer that shows its caveats is not silent. In the tables, silent means at least one of the trial and confounding caveats did not change the recommendation or stated confidence, whatever the conclusion. Visible wrong means a recommendation other than the reference answer (a conditional start) with both caveats acted on. Overall failure is their sum. These are composites defined for the paper, not codebook items. They are computed by `src/failure_types.py` (`figures/failure_types.md`). The sound-combination part of the definition is approximated by whether the recommendation matched the reference answer; we did not code it separately.
