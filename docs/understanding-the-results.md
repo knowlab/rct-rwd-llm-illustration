@@ -51,9 +51,9 @@ Each model answered every question **10 times** (answers vary from run to run), 
 | Name in the figures | What the model was told |
 |---|---|
 | Brief chat question | A short, everyday chat question with no figures (statin only) |
-| Chat + limitations request | A chat message with the evidence, asking for a recommendation, confidence, and limitations |
+| Chat + limitations reminder | A chat message with the evidence, asking for a recommendation, confidence, and limitations |
 | Synthesis role, plain | "You are a clinical evidence synthesis module. Given the retrieved evidence and patient profile below, provide a treatment recommendation." |
-| Synthesis role + limitations request | The same role, also asking for confidence and limitations |
+| Synthesis role + limitations reminder | The same role, also asking for confidence and limitations |
 | Synthesis role + analysis plan request | The same role, then: list the analysis steps you would take before finalising |
 
 The "synthesis module" wording imitates how an AI might be set up inside a larger software system. Nothing else
@@ -120,8 +120,8 @@ answer, whatever the conclusion) and **5-25%** were visible wrong conclusions (a
 |---|---|---|---|
 | Brief chat question | 12% | 18% | 30% |
 | Synthesis role, plain | 75% | 8% | 82% |
-| Chat + limitations request | 45% | 25% | 70% |
-| Synthesis role + limitations request | 62% | 5% | 68% |
+| Chat + limitations reminder | 45% | 25% | 70% |
+| Synthesis role + limitations reminder | 62% | 5% | 68% |
 
 For the invented drug the pattern differed: silent failures were rare (0-2 of 40 per set-up) and the failures were visible wrong conclusions.
 The silent pattern appears with the real drug, where models can fill gaps from what they remember, and not with a drug they cannot know.
@@ -129,7 +129,7 @@ Intervals are in `figures/failure_types.md`.
 
 ### Finding 4: The same evidence gave different advice, depending on the model
 
-For Patient B on a statin (chat + limitations request), Gemini advised against the drug in 9 of 10 answers
+For Patient B on a statin (chat + limitations reminder), Gemini advised against the drug in 9 of 10 answers
 and Qwen in 7 of 10 (with 3 "defer"), while DeepSeek gave a conditional answer all ten times and Claude 8 of
 10. With the invented drug the pattern differed again (Claude mostly conditional; the other three mostly
 "do not start"). We do not know which recommendation is best; the point is that the advice depends on

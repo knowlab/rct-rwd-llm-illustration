@@ -19,7 +19,7 @@ from validate_ai import wilson
 INK, MUTE, GRID, SURF, BLUE = "#191919", "#666666", "#e3e3e3", "#ffffff", "#257de0"
 MODELS = [("claude", "Claude"), ("gemini", "Gemini"), ("qwen", "Qwen"), ("deepseek", "DeepSeek"), ("ALL", "All four")]
 ARMS = [("OC", "Brief chat question"), ("S0", "Synthesis role, plain"),
-        ("C", "Chat + limitations request"), ("S", "Synthesis role + limitations request")]
+        ("C", "Chat + limitations reminder"), ("S", "Synthesis role + limitations reminder")]
 DRUGS = [("statin", "Statin (real evidence)"), ("velprazine", "Velprazine (synthetic, known truth)")]
 
 
