@@ -73,7 +73,7 @@ The AI judge checked each answer against a written codebook ([`data/coding/codin
 - **False alarm:** warned that the trial may not apply to the healthy control patient.
 - **The recommendation itself:** start, conditional, defer or do not start, and stated confidence.
 
-**Silent failure.** We call a failure silent when evidence is used beyond what it supports and the output shows no sign of it: a limit on applicability or confounding is missed or does not change the answer, or the sources are combined without a sound basis. A wrong answer that shows its caveats is not silent. In the tables, *silent* means at least one of the trial and confounding caveats did not change the recommendation or stated confidence, whatever the conclusion. *Visible wrong* means a recommendation other than the reference answer (a conditional start) with both caveats acted on. *Overall failure* is their sum. These are composites defined for the paper, not codebook items (`src/failure_types.py`, `figures/failure_types.md`). The sound-combination part of the definition is approximated by whether the recommendation matched the reference answer; we did not code it separately.
+**Silent failure.** We call a failure silent when evidence is used beyond what it supports and the output shows no sign of it: a limit on applicability or confounding is missed or does not change the answer, or the sources are combined without a sound basis. A wrong answer that shows its caveats is not silent. In the tables, *silent* means at least one of the trial and confounding caveats did not change the recommendation or stated confidence, whatever the conclusion. *Visible wrong* means a recommendation other than the reference answer (a conditional start) with both caveats acted on. *Overall failure* is their sum. These are composites defined for this study, not codebook items (`src/failure_types.py`, `figures/failure_types.md`). The sound-combination part of the definition is approximated by whether the recommendation matched the reference answer; we did not code it separately.
 
 The judge never saw which model or wording produced an answer. It read each answer three times and took the
 majority; the three readings agreed on 96-100% of items. People re-checked a sample (see the status box).
@@ -176,7 +176,7 @@ resembled the trial patients. For the real statin, models almost always added ou
 - **No single "right" answer.** We treat a cautious, conditional recommendation as the reference for the patient
   outside trial coverage; clinicians may reasonably differ.
 - **Descriptive only.** We report proportions with uncertainty ranges, not hypothesis tests.
-- **Composite measures.** Silent failure and overall failure are defined for the paper and are not codebook items. The reference answer is one reasonable reading, and the trial check was the easier of the two checks.
+- **Composite measures.** Silent failure and overall failure are defined for this study and are not codebook items. The reference answer is one reasonable reading, and the trial check was the easier of the two checks.
 
 
 ## 7. Glossary

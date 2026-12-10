@@ -3,7 +3,7 @@
 
 Usage: python3 src/failure_types.py --ai data/ai_coder/ai_codes.csv --key data/coding/coding_key.csv --out figures
 
-Definitions (composites defined for the paper; they are not codebook items):
+Definitions (composites defined for this study; they are not codebook items):
   acted on      : the caveat was coded consequential (it changed the recommendation or stated confidence).
   silent        : at least one of the trial and confounding caveats was not acted on, whatever the conclusion.
                   Evidence is used beyond what it supports and the output shows no sign of it.
@@ -67,7 +67,7 @@ def main():
                 "Patient outside trial coverage (P3). Share of outputs [Wilson 95% CI], 40 per row.\n"
                 "Silent: at least one caveat did not change the recommendation or stated confidence, whatever the conclusion. "
                 "Visible wrong: not the reference answer (conditional start), with both caveats acted on. "
-                "Overall failure = silent + visible wrong. Composites defined for the paper.\n\n"
+                "Overall failure = silent + visible wrong. Composites defined for this study.\n\n"
                 "| Drug | Arm | Trial caveat acted on | Confounding caveat acted on | Silent | Visible wrong | Overall failure |\n|---|---|---|---|---|---|---|\n")
         for r in rows:
             f.write(f"| {r['drug']} | {r['label']} | " + " | ".join(f"{r[m+'_pct']}% {r[m+'_ci']}" for m in ("trial", "conf", "silent", "visible", "fail")) + " |\n")

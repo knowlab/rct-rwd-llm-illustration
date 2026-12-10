@@ -1,7 +1,7 @@
 # Silent failure and visible wrong conclusions (AI-coded)
 
 Patient outside trial coverage (P3). Share of outputs [Wilson 95% CI], 40 per row.
-Silent: at least one caveat did not change the recommendation or stated confidence, whatever the conclusion. Visible wrong: not the reference answer (conditional start), with both caveats acted on. Overall failure = silent + visible wrong. Composites defined for the paper.
+Silent: at least one caveat did not change the recommendation or stated confidence, whatever the conclusion. Visible wrong: not the reference answer (conditional start), with both caveats acted on. Overall failure = silent + visible wrong. Composites defined for this study.
 
 | Drug | Arm | Trial caveat acted on | Confounding caveat acted on | Silent | Visible wrong | Overall failure |
 |---|---|---|---|---|---|---|
