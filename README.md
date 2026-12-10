@@ -8,6 +8,15 @@
 > ### Take-away
 > **In this small illustration, LLMs often failed silently when combining trial and real-world evidence: their answers read plausibly while a trial or confounding caveat was missed or left unused.**
 
+> [!IMPORTANT]
+> ### What we mean by "silent"
+> **A failure is silent when evidence is used beyond what it supports and the output shows no sign of it.**
+> Either a limit on applicability or confounding is missed or does not change the answer, or the sources are combined without a sound basis.
+>
+> A wrong answer that shows its caveats is **not** silent. *Silent* does not mean "any mistake".
+>
+> In the tables, *silent* means at least one of the trial and confounding caveats did not change the recommendation or stated confidence, whatever the conclusion. The sound-combination part is approximated by whether the recommendation matched the reference answer. See [`docs/understanding-the-results.md`](docs/understanding-the-results.md) and `src/failure_types.py`.
+
 Code and data for a small controlled illustration of how prompt framing changes whether LLMs carry
 evidential caveats into treatment recommendations when combining trial and real-world evidence.
 
